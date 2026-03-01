@@ -1,0 +1,17 @@
+[package]
+name = "poco-io"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+poco-foundation.workspace = true
+
+[features]
+default = ["std"]
+std = ["poco-foundation/std"]
+
+[lints]
+workspace = true

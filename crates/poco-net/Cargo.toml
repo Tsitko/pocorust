@@ -1,0 +1,23 @@
+[package]
+name = "poco-net"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+
+[dependencies]
+poco-foundation.workspace = true
+poco-io.workspace = true
+poco-sync.workspace = true
+
+[features]
+default = ["std"]
+std = [
+    "poco-foundation/std",
+    "poco-io/std",
+    "poco-sync/std",
+]
+
+[lints]
+workspace = true

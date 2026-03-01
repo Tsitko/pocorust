@@ -1,0 +1,43 @@
+[workspace]
+members = [
+    "crates/poco",
+    "crates/poco-foundation",
+    "crates/poco-filesystem",
+    "crates/poco-io",
+    "crates/poco-sync",
+    "crates/poco-net",
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT OR Apache-2.0"
+authors = ["Denis"]
+repository = "https://example.invalid/poco-rs"
+
+[workspace.dependencies]
+poco-foundation = { path = "crates/poco-foundation", version = "0.1.0" }
+poco-filesystem = { path = "crates/poco-filesystem", version = "0.1.0" }
+poco-io = { path = "crates/poco-io", version = "0.1.0" }
+poco-sync = { path = "crates/poco-sync", version = "0.1.0" }
+poco-net = { path = "crates/poco-net", version = "0.1.0" }
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+unused_lifetimes = "warn"
+unused_qualifications = "warn"
+
+[workspace.lints.clippy]
+missing_safety_doc = "deny"
+undocumented_unsafe_blocks = "deny"
+module_name_repetitions = "allow"
+
+[profile.dev]
+debug = 2
+
+[profile.release]
+codegen-units = 1
+lto = "thin"
+strip = "debuginfo"
